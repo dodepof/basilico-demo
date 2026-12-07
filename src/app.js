@@ -117,7 +117,7 @@
     `<div class="grid three">${promos.map(([id, n, t]) => `<article class="card">${photo(id, { minestrone: "Тарелка минестроне", diavola: "Пицца Диавола", wine: "Бокал вина на столе" }[id])}<div class="pad"><small class="offer-label">${{ minestrone: "АКЦИЯ · ПН–ПТ 12:00–16:00", diavola: "САМОВЫВОЗ", wine: "ПО ВТОРНИКАМ" }[id]}</small><h3>${n}</h3><p>${t}</p><a class="offer-detail" href="#offers/${id}">${projectIcon("Arrow Right", 16)} Подробнее</a></div></article>`).join("")}</div>`;
   const routeLink = "<small>Адрес приведён для учебного примера.</small>";
   const details =
-    "<h3>Учебная, 10</h3><p>Москва · м. Лубянка, 3 минуты пешком</p><p>Пн–Чт и Вс 12:00–23:00<br>Пт–Сб 12:00–01:00</p>Учебный телефон <span class=\"demo-phone\">+7 (000) 000-00-00</span><p>demo@example.invalid</p>" +
+    "<h3>Учебная, 10</h3><p>Москва · м. Лубянка, 3 минуты пешком</p><p>Пн–Чт и Вс 12:00–23:00<br>Пт–Сб 12:00–01:00</p>Учебный телефон <span class=\"demo-phone\">+7 (000) 000-00-00</span><p>guest@example.invalid</p>" +
     routeLink;
   const message =
     '<label>Сообщение<textarea name="message" maxlength="1000" required></textarea></label>';
@@ -276,7 +276,7 @@
       (_, i) => `${12 + Math.floor(i / 2)}:${i % 2 ? "30" : "00"}`,
     );
     const slot = `<form data-form="slot" class="reservation"><div class="choose-slot"><div><b>Дата</b> <small>не дальше 30 дней</small><input type="hidden" name="date" value="${esc(date)}"><div id="calendar-picker"></div></div><div><b>Время</b> <small data-date-label>${formatDate(date)}</small><select name="time" hidden>${times.map((t) => `<option ${t === time ? "selected" : ""}>${t}</option>`).join("")}</select><div class="slot-picker" id="time-picker"></div><small>Занятое время зачёркнуто и недоступно.</small></div></div><div class="choose-seats"><div><b>Количество гостей</b> <small>от 1 до 12</small><div class="counter"><button type="button" data-count="-1" aria-label="Уменьшить число гостей">−</button><output>${guests}</output><input type="hidden" name="guests" value="${guests}"><button type="button" data-count="1" aria-label="Увеличить число гостей">+</button></div></div><fieldset><legend>Зал</legend>${["Основной зал", "Веранда", "VIP-зал"].map((h) => `<label><input type="radio" name="hall" value="${h}" ${h === hall ? "checked" : ""}>${h}</label>`).join("")}</fieldset></div><div class="info-note"><strong>Больше 12 гостей?</strong><br><a href="#banquet">Посмотрите учебную форму банкета</a>.</div><p class="error" role="alert"></p><div class="step-actions"><button type="submit">Далее</button></div></form>`;
-    const contact = `<form data-form="booking" class="reservation contacts-step"><h2 class="panel-heading">Контакты</h2><div class="contact-pair"><label>Имя<input name="name" required autocomplete="given-name" placeholder="Ваше имя" maxlength="80"><small>Как к вам обращаться</small></label><label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" aria-describedby="phone-help"><small id="phone-help">Введите номер из 11 цифр</small></label></div><label>Комментарий<textarea name="comment" maxlength="500" placeholder="Например, нужен столик у окна или детский стул"></textarea><small>Необязательно</small></label><label class="check"><input type="checkbox" name="child">Нужен детский стул</label><label class="check reminder-off"><input type="checkbox" role="switch" disabled>Напоминание в Telegram <small>недоступно локально</small></label><label class="check"><input type="checkbox" name="agree" required>Согласен(на) на обработку персональных данных</label><p class="error" role="alert"></p><p>Учебная форма. Столик в ресторане не бронируется.</p><div class="step-actions"><a class="btn ghost" href="#booking">Назад</a><button type="submit" disabled>Далее</button></div></form>`;
+    const contact = `<form data-form="booking" class="reservation contacts-step"><h2 class="panel-heading">Контакты</h2><div class="contact-pair"><label>Имя<input name="name" required autocomplete="given-name" placeholder="Ваше имя" maxlength="80"><small>Как к вам обращаться</small></label><label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" aria-describedby="phone-help"><small id="phone-help">Введите номер из 11 цифр</small></label></div><label>Комментарий<textarea name="comment" maxlength="500" placeholder="Например, нужен столик у окна или детский стул"></textarea><small>Необязательно</small></label><label class="check"><input type="checkbox" name="child">Нужен детский стул</label><label class="check reminder-off"><input type="checkbox" role="switch" disabled>Напоминание в Telegram <small>недоступно локально</small></label><label class="check"><input type="checkbox" name="agree" required>Согласен(на) на обработку персональных данных</label><p class="error" role="alert"></p><p>Реальная бронь не создаётся.</p><div class="step-actions"><a class="btn ghost" href="#booking">Назад</a><button type="submit" disabled>Далее</button></div></form>`;
     return section(
       `<div class="book-intro">${title("Бронирование столика", "Без звонка и регистрации, займёт пару минут.")}${progressSteps(first ? 1 : 2)}</div><div class="booking-columns">${first ? slot : contact}${summary}</div>`,
     );
@@ -334,9 +334,9 @@
       : section(
           title(
             "Оформление заказа",
-            "Выберите способ получения и заполните тестовые контакты.",
+            "Выберите способ получения и нажмите «Подставить пример».",
           ) +
-            `<div class="split">${form("order", '<h2 class="panel-heading">1. Способ получения</h2>' + '<div class="receive-options"><button type="button" data-mode="Доставка">Доставка<small>Курьер привезёт за 45–90 минут</small></button><button type="button" data-mode="Самовывоз">Самовывоз −10%<small>Готово через 20–30 минут</small></button></div><select name="mode" hidden><option>Самовывоз</option><option>Доставка</option></select>' + '<div id="address"></div><label>Время получения (необязательно)<input type="datetime-local" name="requested"></label><label>Промокод<input name="promo" maxlength="30" aria-describedby="checkout-promo"></label><p id="checkout-promo" role="status"></p>' + '<h2 class="panel-heading">2. Контакты</h2>' + contacts() + '<h2 class="panel-heading">3. Оплата</h2><p>При получении</p>' + consent + '<p>Учебная форма. Реальный заказ не оформляется.</p>', "Оформить заказ")}<aside><h2 class="panel-heading">Ваш заказ</h2><div id="total" aria-live="polite"></div></aside></div>`,
+            `<div class="split">${form("order", '<h2 class="panel-heading">1. Способ получения</h2>' + '<div class="receive-options"><button type="button" data-mode="Доставка">Доставка<small>Курьер привезёт за 45–90 минут</small></button><button type="button" data-mode="Самовывоз">Самовывоз −10%<small>Готово через 20–30 минут</small></button></div><select name="mode" hidden><option>Самовывоз</option><option>Доставка</option></select>' + '<div id="address"></div><label>Время получения (необязательно)<input type="datetime-local" name="requested"></label><label>Промокод<input name="promo" maxlength="30" aria-describedby="checkout-promo"></label><p id="checkout-promo" role="status"></p>' + '<h2 class="panel-heading">2. Контакты</h2>' + contacts() + '<h2 class="panel-heading">3. Оплата</h2><p>При получении</p>' + consent + '<p>Реальный заказ не отправляется.</p>', "Оформить заказ")}<aside><h2 class="panel-heading">Ваш заказ</h2><div id="total" aria-live="polite"></div></aside></div>`,
         );
   }
   function orderBreakdown(
@@ -452,14 +452,17 @@
     );
   }
   const samples = {
-    name: "Гость Демо",
+    name: "Гость",
     phone: "00000000000",
-    replyTo: "demo@example.invalid",
+    replyTo: "guest@example.invalid",
     address: "Учебная улица, 10",
     street: "Учебная улица, 10",
     comment: "Учебный пример",
     message: "Учебный пример",
   };
+  // Формат фиксированных значений API сохраняется для существующих записей.
+  const storedGuestName = "Гость Демо";
+  const guestName = (name) => name === storedGuestName ? samples.name : name;
   function prepareForms() {
     for (const f of main.querySelectorAll("form")) {
       const fields = [...f.elements].filter(
@@ -469,7 +472,7 @@
       for (const el of fields) {
         el.readOnly = true;
         el.autocomplete = "off";
-        el.placeholder = "Используйте тестовое заполнение";
+        el.placeholder = "Нажмите «Подставить пример»";
         el.removeAttribute("required");
       }
       if (f.querySelector("[data-fill]")) continue;
@@ -477,7 +480,7 @@
       btn.type = "button";
       btn.className = "ghost";
       btn.dataset.fill = "";
-      btn.textContent = "Заполнить тестовыми данными";
+      btn.textContent = "Подставить пример";
       f.prepend(btn);
       btn.onclick = () => {
         for (const el of f.elements)
@@ -518,9 +521,9 @@
   const demoKey = "basilico-demo-active";
   function demoPage() {
     const active = sessionStorage.getItem(demoKey) === "1";
-    return section(`<div class="auth-wrap"><h1>Демо-вход</h1>
-    <p role="status">${active ? "Демо-режим включён" : "Попробуйте сайт в этой вкладке. Личные данные для входа не нужны."}</p>
-    <button type="button" data-demo>${active ? "Завершить демо" : "Войти в демо"}</button></div>`);
+    return section(`<div class="auth-wrap"><h1>Гостевой вход</h1>
+    <p role="status">${active ? "Вы вошли как гость" : "Попробуйте сайт в этой вкладке. Личные данные для входа не нужны."}</p>
+    <button type="button" data-demo>${active ? "Выйти" : "Войти как гость"}</button></div>`);
   }
   const designReviews = [
     {
@@ -577,14 +580,14 @@
   function reviewCard(r) {
     return `<article class="review-card panel"><div class="review-author"><span aria-hidden="true">${esc(
       r.initials ||
-        String(r.name || "")
+        String(guestName(r.name) || "")
           .trim()
           .split(/\s+/)
           .slice(0, 2)
           .map((word) => word[0])
           .join("")
           .toUpperCase(),
-    )}</span><div><h3>${esc(r.name)}</h3><small>${esc(r.date || (r.created ? new Date(r.created).toLocaleDateString("ru-RU") : "Отзыв гостя")) + (designReviews.includes(r) ? " · Из макета" : "")}</small></div></div><span class="stars" role="img" aria-label="Оценка ${r.rating} из 5">${projectIcon("Star", 16).repeat(r.rating)}</span><p>${esc(r.message)}</p>${r.answer ? '<div class="answer"><b>Ответ ресторана</b><p>' + esc(r.answer) + "</p></div>" : ""}</article>`;
+    )}</span><div><h3>${esc(guestName(r.name))}</h3><small>${esc(r.date || (r.created ? new Date(r.created).toLocaleDateString("ru-RU") : "Отзыв гостя")) + (designReviews.includes(r) ? " · Из макета" : "")}</small></div></div><span class="stars" role="img" aria-label="Оценка ${r.rating} из 5">${projectIcon("Star", 16).repeat(r.rating)}</span><p>${esc(r.message)}</p>${r.answer ? '<div class="answer"><b>Ответ ресторана</b><p>' + esc(r.answer) + "</p></div>" : ""}</article>`;
   }
   function showReviews(reviews, home = false) {
     const all = [...reviews, ...designReviews];
@@ -610,25 +613,25 @@
       const active = status === "Подтверждена";
       if (status === "Отменена")
         return section(
-          '<article class="panel booking-done"><h1>Бронь отменена</h1><p>Стол по брони № ' +
+          '<article class="panel booking-done"><h1>Пример брони отменён</h1><p>Запись № ' +
             ref +
-            " освобождён.</p>" +
+            " отменена.</p>" +
             link("booking", "Забронировать снова") +
             "</article>",
         );
       return section(
-        `<div class="receipt">${progressSteps(3)}<article class="panel booking-done"><span class="seal" aria-hidden="true">${projectIcon(active ? "Circle Check" : "X", 44)}</span><h1>${active ? "Стол забронирован" : esc(status)}</h1><p>Сохраните ссылку подтверждения: здесь можно изменить или отменить бронь. Ждём вас в ресторане!</p><dl class="summary">${[
+        `<div class="receipt">${progressSteps(3)}<article class="panel booking-done"><span class="seal" aria-hidden="true">${projectIcon(active ? "Circle Check" : "X", 44)}</span><h1>${active ? "Пример брони сохранён" : esc(status)}</h1><p>Столик в ресторане не забронирован. По этой ссылке можно изменить или отменить пример брони.</p><dl class="summary">${[
           ["Номер брони", "№ " + ref],
           ["Дата", formatDate(d.slot.slice(0, 10))],
           ["Время", d.slot.slice(11, 16)],
           ["Гостей", d.guests],
           ["Зал", d.hall],
-          ["Имя", d.name],
+          ["Имя", guestName(d.name)],
         ]
           .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`)
           .join(
             "",
-          )}</dl><div class="actions">${active ? actions : ""}</div><p class="info-note"><b>Стол держим 15 минут</b><br>Это учебное подтверждение. Учебный телефон <span class="demo-phone">+7 (000) 000-00-00</span>.</p></article></div>`,
+          )}</dl><div class="actions">${active ? actions : ""}</div><p class="info-note">Учебный телефон <span class="demo-phone">+7 (000) 000-00-00</span>.</p></article></div>`,
       );
     }
     if (kind === "order") {
@@ -637,8 +640,8 @@
           ? ["Принят", "Готовится", "Готов к выдаче", "Выдан"]
           : ["Принят", "Готовится", "Передан курьеру", "Доставлен"];
       return section(
-        title("Заказ № " + ref) +
-          `<div class="split"><article class="panel"><small>Статус заказа</small><h2>${esc(status)}</h2><ol class="timeline">${stages.map((x, i) => `<li class="${i <= stages.indexOf(status) ? "done" : ""}">${x}</li>`).join("")}</ol><p class="info-note">${esc(d.mode)} · ${esc(d.payment)}${d.mode === "Доставка" && status === "Принят" ? "<br>Заявка принята. Возможность доставки по адресу требует подтверждения." : ""}<br>${esc(d.requested || "Как можно скорее")}</p></article><aside><h3>Состав заказа</h3>${Object.entries(
+        title("Пример заказа № " + ref) +
+          `<div class="split"><article class="panel"><small>Этапы оформления</small><h2>Реальный заказ не отправлен</h2><ol class="timeline">${stages.map((x, i) => `<li class="${i <= stages.indexOf(status) ? "done" : ""}">${x}</li>`).join("")}</ol><p class="info-note">${esc(d.mode)} · ${esc(d.payment)}<br>${esc(d.requested || "Как можно скорее")}</p></article><aside><h3>Состав заказа</h3>${Object.entries(
             d.items,
           )
             .map(
@@ -663,7 +666,7 @@
       );
     }
     return section(
-      `<div class="panel receipt"><small>${names[kind]} № ${ref}</small><h1>${esc(status)}</h1><p>${esc(d.name)}</p><a href="#home">На главную</a></div>`,
+      `<div class="panel receipt"><small>${names[kind]} № ${ref}</small><h1>Пример сохранён</h1><p>${esc(guestName(d.name))}</p><a href="#home">На главную</a></div>`,
     );
   }
   function dishDialog(d) {
@@ -959,7 +962,7 @@
       )?.innerText?.replaceAll("\n", " ") || "Главная") + " · Базилико";
     document.querySelector("meta[name=description]").content =
       (main.querySelector("h1")?.textContent.trim() || "Главная") +
-      ". Учебный ресторан Базилико. Меню, заказ и бронь на тестовых данных.";
+      ". Ресторан Базилико. Меню, корзина и выбор столика.";
     if (page === "banquet" && arg === "menu") {
       document.querySelector("#banquet-menu")?.scrollIntoView();
       return;
@@ -1154,7 +1157,7 @@
         "DTSTAMP:" + stamp(new Date()),
         "DTSTART:" + stamp(date),
         "DTEND:" + stamp(new Date(date.getTime() + 7200000)),
-        "SUMMARY:Столик в Базилико",
+        "SUMMARY:Пример бронирования в Базилико",
         "LOCATION:Москва Никольская 10",
         "END:VEVENT",
         "END:VCALENDAR",
@@ -1187,7 +1190,7 @@
           time: data.slot.slice(11, 16),
           guests: data.guests,
           hall: data.hall,
-          name: data.name,
+          name: guestName(data.name),
           phone: data.phone,
           comment: data.comment || "",
           child: data.child ? "on" : "",
@@ -1213,7 +1216,7 @@
       kind = f.dataset.form;
     if (kind !== "slot" && data.name !== samples.name) {
       f.querySelector(".error").textContent =
-        "Нажмите «Заполнить тестовыми данными».";
+        "Нажмите «Подставить пример».";
       return;
     }
     if (kind === "slot") {
@@ -1227,6 +1230,8 @@
     let b = f.querySelector("button[type=submit],button:not([type])");
     b.disabled = true;
     try {
+      if (data.name === samples.name) data.name = storedGuestName;
+      if (data.replyTo === samples.replyTo) data.replyTo = "demo@example.invalid";
       let { token } = await post(kind, data);
       if (kind === "booking") {
         editing = null;
