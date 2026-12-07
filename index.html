@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="/assets/brand-icon.png" />
+    <title>Базилико · Итальянский ресторан</title>
+    <meta
+      name="description"
+      content="Учебный сайт итальянского ресторана Базилико. Меню, корзина и демонстрация бронирования на вымышленных данных."
+    />
+    <link rel="stylesheet" href="/css/style.min.css" />
+    <script src="/js/pages.min.js" defer></script>
+    <script src="/js/app.min.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">К содержанию</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><img
+            src="/assets/logo-header.png"
+            width="190"
+            height="44"
+            alt="Базилико"
+        /></a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+        >
+          Меню
+        </button>
+        <nav id="site-nav" aria-label="Разделы">
+          <a href="#menu">Меню</a>
+          <a href="#booking">Бронирование</a>
+          <a href="#delivery">Доставка</a>
+          <a href="#about">О ресторане</a>
+          <a href="#banquet">Банкеты</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="#cart" id="bag">Корзина</a
+        ><a class="btn" href="#booking">Забронировать</a>
+      </div>
+    </header>
+    <aside class="demo-banner" aria-label="Учебный режим">
+      Учебное демо · Реальные заказы и бронь не оформляются. Контакты и адрес
+      условные.
+    </aside>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="#home"
+            ><img
+              src="/assets/logo-footer.png"
+              width="190"
+              height="44"
+              alt="Базилико"
+          /></a>
+          <p>
+            Настоящая Италия в центре Москвы.<br />Домашняя паста и пицца из
+            дровяной печи.
+          </p>
+        </div>
+        <div>
+          <b>Ресторан</b><a href="#menu">Меню</a
+          ><a href="#booking">Бронирование</a
+          ><a href="#delivery">Доставка и самовывоз</a
+          ><a href="#banquet">Банкеты</a><a href="#offers">Акции</a>
+        </div>
+        <div>
+          <b>Контакты</b>
+          <p>ул. Учебная, 10, Москва<br />м. Лубянка, 3 минуты</p>
+          Учебный телефон отключён
+          <p>Пн–Чт и Вс 12:00–23:00<br />Пт–Сб 12:00–01:00</p>
+        </div>
+        <div>
+          <b>Гостям</b><a href="#reviews">Отзывы</a><a href="#demo">Демо-вход</a
+          ><a href="#privacy">Политика конфиденциальности</a
+          ><a href="#agreement">Правила заказа и бронирования</a>
+        </div>
+      </div>
+      <div class="wrap footer-end line">
+        © 2026 «Базилико» <a href="/credits">Источники изображений</a>
+        <a href="#privacy">Политика конфиденциальности</a>
+      </div>
+    </footer>
+    <a class="mobile-book btn" href="#booking">Забронировать стол</a>
+    <p id="notice" role="status"></p>
+  </body>
+</html>
