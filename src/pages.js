@@ -223,7 +223,7 @@ window.restaurantPages = function ({
         "</ul>",
     ) +
     section(
-      `<div class="banquet-feature" id="banquet-form"><div><h2>Расскажите о празднике</h2><p>Укажите дату, количество гостей и пожелания к меню.</p>Учебный телефон отключён</div>${form("banquet", '<div class="contact-fields">' + contacts() + field("Дата", "eventDate", "date", 'min="' + new Date().toLocaleDateString("en-CA") + '"') + field("Количество гостей", "partySize", "number", 'min="1" max="80"') + "</div>" + select("Формат", "eventType", ["День рождения", "Свадьба", "Корпоратив", "Деловой ужин"]) + message.replace('maxlength="1000"', 'maxlength="900"') + consent, "Оставить заявку")}</div>`,
+      `<div class="banquet-feature" id="banquet-form"><div><h2>Расскажите о празднике</h2><p>Укажите дату, количество гостей и пожелания к меню.</p>Учебный телефон <span class="demo-phone">+7 (000) 000-00-00</span></div>${form("banquet", '<div class="contact-fields">' + contacts() + field("Дата", "eventDate", "date", 'min="' + new Date().toLocaleDateString("en-CA") + '"') + field("Количество гостей", "partySize", "number", 'min="1" max="80"') + "</div>" + select("Формат", "eventType", ["День рождения", "Свадьба", "Корпоратив", "Деловой ужин"]) + message.replace('maxlength="1000"', 'maxlength="900"') + consent, "Оставить заявку")}</div>`,
       true,
     );
   const offers = () =>
@@ -312,7 +312,7 @@ window.restaurantPages = function ({
             "Москва, ул. Учебная, 10",
             "м. Лубянка, выход 6, 3 минуты пешком",
           ],
-          ["Phone", "Учебный телефон отключён", "Бронь, доставка, банкеты"],
+          ["Phone", '<span class="demo-phone">+7 (000) 000-00-00</span>', "Учебный телефон"],
           ["Mail", "demo@example.invalid", "Обратная связь"],
           ["Clock", "Пн–Чт и Вс 12:00–23:00", "Пт–Сб 12:00–01:00"],
           [

@@ -117,7 +117,7 @@
     `<div class="grid three">${promos.map(([id, n, t]) => `<article class="card">${photo(id, { minestrone: "Тарелка минестроне", diavola: "Пицца Диавола", wine: "Бокал вина на столе" }[id])}<div class="pad"><small class="offer-label">${{ minestrone: "АКЦИЯ · ПН–ПТ 12:00–16:00", diavola: "САМОВЫВОЗ", wine: "ПО ВТОРНИКАМ" }[id]}</small><h3>${n}</h3><p>${t}</p><a class="offer-detail" href="#offers/${id}">${projectIcon("Arrow Right", 16)} Подробнее</a></div></article>`).join("")}</div>`;
   const routeLink = "<small>Адрес приведён для учебного примера.</small>";
   const details =
-    "<h3>Учебная, 10</h3><p>Москва · м. Лубянка, 3 минуты пешком</p><p>Пн–Чт и Вс 12:00–23:00<br>Пт–Сб 12:00–01:00</p>Учебный телефон отключён<p>demo@example.invalid</p>" +
+    "<h3>Учебная, 10</h3><p>Москва · м. Лубянка, 3 минуты пешком</p><p>Пн–Чт и Вс 12:00–23:00<br>Пт–Сб 12:00–01:00</p>Учебный телефон <span class=\"demo-phone\">+7 (000) 000-00-00</span><p>demo@example.invalid</p>" +
     routeLink;
   const message =
     '<label>Сообщение<textarea name="message" maxlength="1000" required></textarea></label>';
@@ -140,11 +140,11 @@
         ["Map Pin", "ул. Учебная, 10", "м. Лубянка, 3 минуты пешком"],
         ["Clock", "Ежедневно 12:00–23:00", "Кухня до 22:30"],
         ["Wallet", "Средний чек 2000–2500 ₽", "Бизнес-ланч 690 ₽ по будням"],
-        ["Phone", "Учебный телефон отключён", "Связь в демо отключена"],
+        ["Phone", '<span class="demo-phone">+7 (000) 000-00-00</span>', "Учебный телефон"],
       ]
         .map(
           ([ic, title, sub]) =>
-            `<div class="fact"><span class="icon-disc">${projectIcon(ic, 22)}</span><div><b>${ic === "Phone" ? "Учебный телефон отключён" : title}</b><small>${sub}</small></div></div>`,
+            `<div class="fact"><span class="icon-disc">${projectIcon(ic, 22)}</span><div><b>${title}</b><small>${sub}</small></div></div>`,
         )
         .join("")}</div></div>` +
       section(
@@ -628,7 +628,7 @@
           .map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`)
           .join(
             "",
-          )}</dl><div class="actions">${active ? actions : ""}</div><p class="info-note"><b>Стол держим 15 минут</b><br>Это учебное подтверждение. Звонить не требуется.</p></article></div>`,
+          )}</dl><div class="actions">${active ? actions : ""}</div><p class="info-note"><b>Стол держим 15 минут</b><br>Это учебное подтверждение. Учебный телефон <span class="demo-phone">+7 (000) 000-00-00</span>.</p></article></div>`,
       );
     }
     if (kind === "order") {

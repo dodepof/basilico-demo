@@ -3644,3 +3644,9 @@ header nav a,
 [data-fill] {
   margin-bottom: 1rem;
 }
+
+.demo-phone {
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
