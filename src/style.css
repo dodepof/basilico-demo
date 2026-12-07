@@ -3641,13 +3641,6 @@ header nav a,
   color: #a33e28;
 }
 
-.demo-banner {
-  text-align: center;
-  background: #f4efe3;
-  color: #44372d;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-}
 [data-fill] {
   margin-bottom: 1rem;
 }
