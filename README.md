@@ -47,6 +47,4 @@ npx --yes esbuild@0.28.2 src/app.js src/pages.js src/calendar.js --minify --char
 npx --yes esbuild@0.28.2 src/style.css --minify --charset=utf8 --outfile=css/style.min.css
 ```
 
-GitHub — [dodepof/basilico-demo](https://github.com/dodepof/basilico-demo).
-
 Связь по проекту — через координатора учебной работы. Контакты ресторана в интерфейсе условные.
