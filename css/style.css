@@ -607,6 +607,12 @@ button:disabled {
   --symbol: url("../assets/truck.svg");
 }
 
+[data-page="about"] .subhero {
+  --cover: url("../assets/hall1.jpg");
+}
+[data-page="banquet"] .subhero {
+  --cover: url("../assets/event.jpg");
+}
 .subhero {
   min-height: 480px;
   background:

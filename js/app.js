@@ -48,9 +48,15 @@
     `</label>`;
   const select = (label, name, values) =>
     selectField(label, name, values.map((v) => `<option>${v}</option>`).join(""));
-  const contacts = (phoneAttrs = "") =>
+  const phonePattern = "[+]?(?:[ \\(\\)\\-]*[0-9]){10,15}[ \\(\\)\\-]*";
+  const contacts = () =>
     field("Имя", "name", "text", 'maxlength="80" autocomplete="given-name"') +
-    field("Телефон", "phone", "tel", 'minlength="10" maxlength="25" autocomplete="tel" ' + phoneAttrs);
+    field(
+      "Телефон",
+      "phone",
+      "tel",
+      `minlength="10" maxlength="25" autocomplete="tel" pattern="${phonePattern}" title="Введите номер телефона"`,
+    );
   const consent =
     '<label class="check">' +
     '<input type="checkbox" name="agree" required> Согласие на обработку данных</label>' +
@@ -631,7 +637,7 @@
       : section(
           title(
             "Оформление заказа",
-            "Выберите способ получения и нажмите «Подставить пример».",
+            "Выберите способ получения и заполните контакты.",
           ) +
             (`<div class="split">${form(
               "order",
@@ -776,20 +782,13 @@
   // Формат фиксированных значений API сохраняется для существующих записей.
   const storedGuestName = "Гость Демо";
   const guestName = (name) => (name === storedGuestName ? samples.name : name);
-  const acceptsManualContacts = (kind) => ["booking", "feedback", "banquet"].includes(kind);
   function prepareForms() {
     for (const f of main.querySelectorAll("form")) {
       const fields = [...f.elements].filter(
         (el) => el.name in samples || /^extra[0-3]$/.test(el.name),
       );
       if (!fields.length) continue;
-      for (const el of fields) {
-        el.autocomplete = "off";
-        if (acceptsManualContacts(f.dataset.form) || f.matches(".zone-query")) continue;
-        el.readOnly = true;
-        el.placeholder = "Нажмите «Подставить пример»";
-        el.removeAttribute("required");
-      }
+      for (const el of fields) el.autocomplete = "off";
       if (f.querySelector("[data-fill]")) continue;
       const btn = document.createElement("button");
       btn.type = "button";
@@ -812,6 +811,7 @@
     photo,
     form,
     contacts,
+    phonePattern,
     message,
     consent,
     link,
@@ -1663,10 +1663,6 @@
     e.preventDefault();
     let data = Object.fromEntries(new FormData(f)),
       kind = f.dataset.form;
-    if (kind !== "slot" && !acceptsManualContacts(kind) && data.name !== samples.name) {
-      f.querySelector(".error").textContent = "Нажмите «Подставить пример».";
-      return;
-    }
     if (kind === "slot") {
       draft = { ...draft, ...data };
       go("booking/contacts");
@@ -1679,10 +1675,11 @@
     b.disabled = true;
     try {
       // Store only sample contacts and free text in local practice records.
-      if (acceptsManualContacts(kind)) {
-        for (const key of ["name", "phone", "replyTo", "message", "comment"]) {
-          if (data[key]) data[key] = samples[key];
-        }
+      for (const key of ["name", "phone", "replyTo", "message", "comment", "address"]) {
+        if (data[key]) data[key] = samples[key];
+      }
+      for (const key of Object.keys(data)) {
+        if (/^extra[0-3]$/.test(key)) delete data[key];
       }
       if (data.name === samples.name) data.name = storedGuestName;
       if (data.replyTo === samples.replyTo) data.replyTo = "demo@example.invalid";

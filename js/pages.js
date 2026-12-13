@@ -89,6 +89,7 @@ window.restaurantPages = function ({
   photo,
   form,
   contacts,
+  phonePattern,
   message,
   consent,
   link,
@@ -98,7 +99,6 @@ window.restaurantPages = function ({
   routeLink,
   zonePicker,
 }) {
-  const phonePattern = "[+]?(?:[ \\(\\)\\-]*[0-9]){10,15}[ \\(\\)\\-]*";
   const grid = (items, three = false) =>
     `<div class="grid ${three ? "three" : ""}">${items
       .map(([n, t]) => `<article class="panel"><h3>${n}</h3><p>${t}</p></article>`)
@@ -122,8 +122,8 @@ window.restaurantPages = function ({
           `</button>`,
       )
       .join("")}</div>`;
-  const hero = (photo, tag, head, sub, actions = "") =>
-    `<section class="subhero" style="--cover:url('./assets/${photo}.jpg')">` +
+  const hero = (tag, head, sub, actions = "") =>
+    `<section class="subhero">` +
     `<div class="wrap">` +
     `<small>${tag}</small>` +
     `<h1>${head}</h1>` +
@@ -156,7 +156,6 @@ window.restaurantPages = function ({
   const tick = (text) => `<li><span>${projectIcon("Check", 14)}</span>${text}</li>`;
   const about = () =>
     hero(
-      "hall1",
       "О ресторане",
       "Маленькая Италия на Никольской",
       "Мы открылись в 2019 году, чтобы в центре Москвы можно было поесть пасту, как в римской траттории: просто, вкусно и без спешки.",
@@ -196,7 +195,6 @@ window.restaurantPages = function ({
       `</section>`);
   const banquet = () =>
     hero(
-      "event",
       "Банкеты и мероприятия",
       "Праздник под ключ до 60 гостей",
       "Дни рождения, свадьбы, корпоративы и деловые ужины. Составим меню, украсим зал и подготовим торт.",
@@ -298,7 +296,7 @@ window.restaurantPages = function ({
         `</div>${form(
           "banquet",
           '<div class="contact-fields">' +
-            contacts(`pattern="${phonePattern}" title="Введите номер телефона"`) +
+            contacts() +
             field(
               "Дата",
               "eventDate",
