@@ -48,9 +48,9 @@
     `</label>`;
   const select = (label, name, values) =>
     selectField(label, name, values.map((v) => `<option>${v}</option>`).join(""));
-  const contacts = () =>
+  const contacts = (phoneAttrs = "") =>
     field("Имя", "name", "text", 'maxlength="80" autocomplete="given-name"') +
-    field("Телефон", "phone", "tel", 'minlength="10" maxlength="25" autocomplete="tel"');
+    field("Телефон", "phone", "tel", 'minlength="10" maxlength="25" autocomplete="tel" ' + phoneAttrs);
   const consent =
     '<label class="check">' +
     '<input type="checkbox" name="agree" required> Согласие на обработку данных</label>' +
@@ -776,6 +776,7 @@
   // Формат фиксированных значений API сохраняется для существующих записей.
   const storedGuestName = "Гость Демо";
   const guestName = (name) => (name === storedGuestName ? samples.name : name);
+  const acceptsManualContacts = (kind) => ["booking", "feedback", "banquet"].includes(kind);
   function prepareForms() {
     for (const f of main.querySelectorAll("form")) {
       const fields = [...f.elements].filter(
@@ -783,8 +784,9 @@
       );
       if (!fields.length) continue;
       for (const el of fields) {
-        el.readOnly = true;
         el.autocomplete = "off";
+        if (acceptsManualContacts(f.dataset.form) || f.matches(".zone-query")) continue;
+        el.readOnly = true;
         el.placeholder = "Нажмите «Подставить пример»";
         el.removeAttribute("required");
       }
@@ -1661,7 +1663,7 @@
     e.preventDefault();
     let data = Object.fromEntries(new FormData(f)),
       kind = f.dataset.form;
-    if (kind !== "slot" && data.name !== samples.name) {
+    if (kind !== "slot" && !acceptsManualContacts(kind) && data.name !== samples.name) {
       f.querySelector(".error").textContent = "Нажмите «Подставить пример».";
       return;
     }
@@ -1676,6 +1678,12 @@
     let b = f.querySelector("button[type=submit],button:not([type])");
     b.disabled = true;
     try {
+      // Store only sample contacts and free text in local practice records.
+      if (acceptsManualContacts(kind)) {
+        for (const key of ["name", "phone", "replyTo", "message", "comment"]) {
+          if (data[key]) data[key] = samples[key];
+        }
+      }
       if (data.name === samples.name) data.name = storedGuestName;
       if (data.replyTo === samples.replyTo) data.replyTo = "demo@example.invalid";
       let { token } = await post(kind, data);

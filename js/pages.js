@@ -98,6 +98,7 @@ window.restaurantPages = function ({
   routeLink,
   zonePicker,
 }) {
+  const phonePattern = "[+]?(?:[ \\(\\)\\-]*[0-9]){10,15}[ \\(\\)\\-]*";
   const grid = (items, three = false) =>
     `<div class="grid ${three ? "three" : ""}">${items
       .map(([n, t]) => `<article class="panel"><h3>${n}</h3><p>${t}</p></article>`)
@@ -297,7 +298,7 @@ window.restaurantPages = function ({
         `</div>${form(
           "banquet",
           '<div class="contact-fields">' +
-            contacts() +
+            contacts(`pattern="${phonePattern}" title="Введите номер телефона"`) +
             field(
               "Дата",
               "eventDate",
@@ -510,7 +511,12 @@ window.restaurantPages = function ({
           "feedback",
           '<div class="contact-fields">' +
             field("Имя", "name") +
-            field("Телефон или e-mail", "replyTo", "text", 'maxlength="150"') +
+            field(
+              "Телефон или e-mail",
+              "replyTo",
+              "text",
+              `maxlength="150" pattern="(?:[^\\s@]+@[^\\s@]+\\.[^\\s@]+|${phonePattern})" title="Введите телефон или e-mail"`,
+            ) +
             "</div>" +
             select("Тема", "topic", [
               "Вопрос о доставке",

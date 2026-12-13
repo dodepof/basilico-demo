@@ -1078,7 +1078,7 @@ button:hover:not(:disabled) {
   height: 100%;
   aspect-ratio: 792/520;
 }
-.zone-map svg {
+.zone-map > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2852,12 +2852,22 @@ header nav a,
   background: white;
 }
 .zone-query label {
+  position: relative;
   margin: 0;
   min-width: 0;
 }
+.zone-query label > svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 .zone-query input {
   min-width: 0;
-  padding: 6px;
+  padding: 6px 6px 6px 36px;
 }
 .zone-query button {
   white-space: nowrap;
