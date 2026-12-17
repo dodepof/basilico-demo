@@ -527,7 +527,6 @@
       `<input type="checkbox" name="agree" required>Согласен(на) на обработку персональных данных</label>` +
       `<p class="error" role="alert">` +
       `</p>` +
-      `<p>Реальная бронь не создаётся.</p>` +
       `<div class="step-actions">` +
       `<a class="btn ghost" href="#booking">Назад</a>` +
       `<button type="submit" disabled>Далее</button>` +
@@ -968,7 +967,7 @@
         `<div class="receipt">${progressSteps(3)}<article class="panel booking-done">` +
           `<span class="seal" aria-hidden="true">${projectIcon(active ? "Circle Check" : "X", 44)}</span>` +
           `<h1>${active ? "Пример брони сохранён" : esc(status)}</h1>` +
-          `<p>Столик в ресторане не забронирован. Изменить или отменить пример можно по этой ссылке в том же браузере.</p>` +
+          `<p>Детали бронирования сохранены в этом браузере. Здесь же можно изменить дату, время или отменить запись</p>` +
           `<dl class="summary">${[
             ["Номер брони", "№ " + ref],
             ["Дата", formatDate(d.slot.slice(0, 10))],
@@ -1672,6 +1671,8 @@
       data = { ...draft, ...data, child: data.child || "", edit: editing };
     if (kind === "order") data.items = cart;
     let b = f.querySelector("button[type=submit],button:not([type])");
+    const showConfirmation = ["review", "banquet", "feedback"].includes(kind);
+    if (showConfirmation && b.disabled) return;
     b.disabled = true;
     try {
       // Store only sample contacts and free text in local practice records.
@@ -1684,6 +1685,15 @@
       if (data.name === samples.name) data.name = storedGuestName;
       if (data.replyTo === samples.replyTo) data.replyTo = "demo@example.invalid";
       let { token } = await post(kind, data);
+      if (showConfirmation) {
+        if (!f.isConnected) return;
+        f.reset();
+        f.querySelector(".error").textContent = "";
+        const dialog = main.querySelector(".form-success");
+        dialog.addEventListener("close", () => b.focus(), { once: true });
+        dialog.showModal();
+        return;
+      }
       if (kind === "booking") {
         editing = null;
         draft = {};

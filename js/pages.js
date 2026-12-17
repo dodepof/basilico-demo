@@ -193,6 +193,13 @@ window.restaurantPages = function ({
       )} ${link("menu", "Смотреть меню", true)}</div>` +
       `</div>` +
       `</section>`);
+  const confirmation = (title, note) =>
+    '<dialog class="form-success" aria-labelledby="success-title" aria-describedby="success-note">' +
+    projectIcon("Circle Check", 48) +
+    `<h2 id="success-title">${title}</h2>` +
+    `<p id="success-note">${note}</p>` +
+    '<form method="dialog"><button autofocus>Готово</button></form>' +
+    "</dialog>";
   const banquet = () =>
     hero(
       "Банкеты и мероприятия",
@@ -314,7 +321,8 @@ window.restaurantPages = function ({
             message.replace('maxlength="1000"', 'maxlength="900"') +
             consent,
           "Оставить заявку",
-        )}</div>`,
+        )}</div>` +
+        confirmation("Спасибо за заявку!", "Заявка сохранена в этом браузере"),
       true,
     );
   const offers = () =>
@@ -526,7 +534,8 @@ window.restaurantPages = function ({
             message +
             consent,
           "Отправить",
-        )}</div>`,
+        )}</div>` +
+        confirmation("Спасибо за сообщение!", "Сообщение сохранено в этом браузере"),
       true,
     );
   const reviews = () =>
@@ -535,7 +544,7 @@ window.restaurantPages = function ({
       `<div class="banquet-feature" id="review-form">` +
         `<div>` +
         `<h2>Поделитесь впечатлением</h2>` +
-        `<p>Тестовый отзыв можно отправить и открыть по ссылке подтверждения.</p>` +
+        `<p>Учебный отзыв сохраняется только в этом браузере.</p>` +
         `</div>${form(
           "review",
           field("Имя", "name") +
@@ -550,8 +559,9 @@ window.restaurantPages = function ({
               "</fieldset>") +
             message +
             consent,
-          "Отправить на модерацию",
-        )}</div>`,
+          "Сохранить отзыв",
+        )}</div>` +
+        confirmation("Спасибо за отзыв!", "Отзыв сохранён в этом браузере"),
       true,
     );
   const missing = () =>
